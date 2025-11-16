@@ -23,19 +23,34 @@ import { GetCommentUseCase } from './application/usecases/comments/get-comment.u
 import { DeleteCommentUseCase } from './application/usecases/comments/delete-comment.usecase';
 import { LikesRepository } from './infrastructure/likes.repository';
 import { UpdatepostLikeStatusUseCase } from './application/usecases/posts/update-post-like-status.usecase';
-import { GetPostUseCase } from './application/usecases/posts/get-post.usecase';
+
 import { CreatePostUseCase } from './application/usecases/posts/create-post.usecase';
 import { LikesQueryRepository } from './infrastructure/query/likes-query.repository';
+import { SaBlogsController } from './api/sa-blogs.controller';
+import { CreateBlogUseCase } from './application/usecases/blogs/create-blog.usecase';
+import { UpdateBlogUseCase } from './application/usecases/blogs/update-blog.usecase';
+import { DeleteBlogUseCase } from './application/usecases/blogs/delete-blog.usecase';
+import { UpdatePostUseCase } from './application/usecases/posts/update-post.usecase';
+import { DeletePostUseCase } from './application/usecases/posts/delete-post.usecase';
+import { GetPostsByBlogIdHandler } from './application/usecases/posts/get-posts-by-blog-id.query-handler';
+import { GetPostHandler } from './application/usecases/posts/get-post.query-handler';
 
 export const CommandHandlers = [
-  CreateCommentUseCase,
-  UpdateCommentUseCase,
-  UpdateCommentLikeStatusUseCase,
-  GetCommentUseCase,
-  DeleteCommentUseCase,
-  UpdatepostLikeStatusUseCase,
-  GetPostUseCase,
+  // CreateCommentUseCase,
+  // UpdateCommentUseCase,
+  // UpdateCommentLikeStatusUseCase,
+  // GetCommentUseCase,
+  // DeleteCommentUseCase,
+  // UpdatepostLikeStatusUseCase,
+  GetPostsByBlogIdHandler,
+  GetPostHandler,
   CreatePostUseCase,
+  UpdatePostUseCase,
+  DeletePostUseCase,
+  //
+  CreateBlogUseCase,
+  UpdateBlogUseCase,
+  DeleteBlogUseCase,
 ];
 
 @Module({
@@ -48,22 +63,27 @@ export const CommandHandlers = [
     // ]),
     UserAccountsModule,
   ],
-  controllers: [BlogsController, PostsController, CommentsController],
+  controllers: [
+    BlogsController,
+    PostsController,
+    // CommentsController,
+    SaBlogsController,
+  ],
   providers: [
     BlogsRepository,
     BlogsQueryRepository,
-    BlogsService,
+    // BlogsService,
     //
     PostsRepository,
     PostsQueryRepository,
-    PostsService,
+    // PostsService,
     //
-    CommentsQueryRepository,
-    CommentsRepository,
-    CommentsService,
+    // CommentsQueryRepository,
+    // CommentsRepository,
+    // CommentsService,
     //
-    LikesRepository,
-    LikesQueryRepository,
+    // LikesRepository,
+    // LikesQueryRepository,
 
     ...CommandHandlers,
   ],

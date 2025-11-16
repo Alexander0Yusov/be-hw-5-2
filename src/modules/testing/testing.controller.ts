@@ -16,6 +16,8 @@ export class TestingController {
   @HttpCode(HttpStatus.NO_CONTENT)
   async deleteAll() {
     const tables = [
+      'blogs',
+      'posts',
       'users',
       'sessions',
       'email_confirmations',

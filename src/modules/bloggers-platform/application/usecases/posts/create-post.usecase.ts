@@ -1,5 +1,4 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
-import { CreatePostDomainDto } from 'src/modules/bloggers-platform/dto/post/create-post-domain.dto';
 import { PostInputDto } from 'src/modules/bloggers-platform/dto/post/post-iput.dto';
 import { PostsRepository } from 'src/modules/bloggers-platform/infrastructure/posts.repository';
 import { BlogsQueryRepository } from 'src/modules/bloggers-platform/infrastructure/query/blogs-query.repository';
@@ -13,8 +12,6 @@ export class CreatePostUseCase
   implements ICommandHandler<CreatePostCommand, string>
 {
   constructor(
-    // @InjectModel(Post.name)
-    private PostModel: any, // PostModelType,
     private postsRepository: PostsRepository,
     private blogsQueryRepository: BlogsQueryRepository,
   ) {}
@@ -24,20 +21,11 @@ export class CreatePostUseCase
       dto.blogId,
     );
 
-    const newPost: CreatePostDomainDto = {
-      title: dto.title,
-      shortDescription: dto.shortDescription,
-      content: dto.content,
-      blogId: '', // new Types.ObjectId(dto.blogId),
+    const postId = await this.postsRepository.create({
+      ...dto,
       blogName: blog.name,
-      likesCount: 0,
-      dislikesCount: 0,
-      newestLikes: [],
-    };
+    });
 
-    const post = this.PostModel.createInstance(newPost);
-    await this.postsRepository.save(post);
-
-    return post._id.toString();
+    return postId.toString();
   }
 }

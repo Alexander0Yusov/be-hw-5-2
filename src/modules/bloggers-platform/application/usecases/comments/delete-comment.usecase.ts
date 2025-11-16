@@ -24,19 +24,18 @@ export class DeleteCommentUseCase
 
   async execute({ commentId, userId }: DeleteCommentCommand): Promise<void> {
     // делаем квери запрос, убеждаемся что удаляет автор
-    const comment =
-      await this.commentsQueryRepository.findByIdOrNotFoundFail(commentId);
-
-    if (comment.commentatorInfo.userId === userId) {
-      // делаем удаление комментария
-      await this.commentsRepository.findByIdAndDelete(commentId);
-      // делаем удаление лайков к этому комментарию
-      await this.likesRepository.deleteManyByParentId(commentId);
-    } else {
-      throw new DomainException({
-        code: DomainExceptionCode.Forbidden,
-        message: 'Comment was created by another user',
-      });
-    }
+    // const comment =
+    //   await this.commentsQueryRepository.findByIdOrNotFoundFail(commentId);
+    // if (comment.commentatorInfo.userId === userId) {
+    //   // делаем удаление комментария
+    //   await this.commentsRepository.findByIdAndDelete(commentId);
+    //   // делаем удаление лайков к этому комментарию
+    //   await this.likesRepository.deleteManyByParentId(commentId);
+    // } else {
+    //   throw new DomainException({
+    //     code: DomainExceptionCode.Forbidden,
+    //     message: 'Comment was created by another user',
+    //   });
+    // }
   }
 }

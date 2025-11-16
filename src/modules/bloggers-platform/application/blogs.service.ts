@@ -7,39 +7,39 @@ import { BlogUpdateDto } from '../dto/blog/blog-update.dto';
 
 @Injectable()
 export class BlogsService {
-  constructor(
-    //инжектирование модели в сервис через DI
-    //@InjectModel(Blog.name)
-    private BlogModel,
-    private blogsRepository: BlogsRepository,
-  ) {}
+  constructor() //инжектирование модели в сервис через DI
+  //@InjectModel(Blog.name)
 
-  async createBlog(dto: BlogInputDto) {
-    const newBlogDto: CreateBlogDomainDto = {
-      name: dto.name,
-      description: dto.description,
-      websiteUrl: dto.websiteUrl,
-      isMembership: false,
-    };
+  // private BlogModel,
+  // private blogsRepository: BlogsRepository,
+  {}
 
-    const blog = this.BlogModel.createInstance(newBlogDto);
+  // async createBlog(dto: BlogInputDto) {
+  //   const newBlogDto: CreateBlogDomainDto = {
+  //     name: dto.name,
+  //     description: dto.description,
+  //     websiteUrl: dto.websiteUrl,
+  //     isMembership: false,
+  //   };
 
-    await this.blogsRepository.save(blog);
+  //   const blog = this.BlogModel.createInstance(newBlogDto);
 
-    return blog._id.toString();
-  }
+  //   await this.blogsRepository.save(blog);
 
-  async updateBlog(id: string, dto: BlogUpdateDto) {
-    const blog = await this.blogsRepository.findOrNotFoundFail(id);
+  //   return blog._id.toString();
+  // }
 
-    blog.update(dto);
+  // async updateBlog(id: string, dto: BlogUpdateDto) {
+  //   const blog = await this.blogsRepository.findOrNotFoundFail(id);
 
-    await this.blogsRepository.save(blog);
+  //   blog.update(dto);
 
-    return blog._id.toString();
-  }
+  //   await this.blogsRepository.save(blog);
 
-  async deleteBlog(id: string) {
-    await this.blogsRepository.delete(id);
-  }
+  //   return blog._id.toString();
+  // }
+
+  // async deleteBlog(id: string) {
+  //   await this.blogsRepository.delete(id);
+  // }
 }

@@ -42,7 +42,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
       ],
     }),
 
-    // BloggersPlatformModule,
+    BloggersPlatformModule,
     UserAccountsModule,
     NotificationsModule,
     MailerModule,

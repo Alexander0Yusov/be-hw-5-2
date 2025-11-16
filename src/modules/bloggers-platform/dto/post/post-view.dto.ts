@@ -1,5 +1,6 @@
 import { Like, LikeStatus } from '../../domain/like/like.entity';
 import { Post } from '../../domain/post/post.entity';
+import { PostDbDto } from './post-db.dto';
 
 export class PostViewDto {
   id: string;
@@ -8,7 +9,7 @@ export class PostViewDto {
   content: string;
   blogId: string;
   blogName: string;
-  createdAt: Date;
+  createdAt: string;
   //
   extendedLikesInfo: {
     likesCount: number;
@@ -21,22 +22,20 @@ export class PostViewDto {
     }[];
   };
 
-  static mapToView(
-    data: any, // PostDocument
-  ): PostViewDto {
+  static mapToView(data: PostDbDto): PostViewDto {
     return {
-      id: data.id,
+      id: String(data.id),
       title: data.title,
-      shortDescription: data.shortDescription,
+      shortDescription: data.short_description,
       content: data.content,
-      blogId: data.blogId.toString(),
-      blogName: data.blogName,
-      createdAt: data.createdAt,
+      blogId: String(data.blog_id),
+      blogName: data.blog_name,
+      createdAt: data.created_at.toISOString(),
       extendedLikesInfo: {
-        likesCount: data.likesCount,
-        dislikesCount: data.dislikesCount,
+        likesCount: data.likes_count,
+        dislikesCount: data.dislikes_count,
         myStatus: LikeStatus.None,
-        newestLikes: data.newestLikes,
+        newestLikes: [],
       },
     };
   }

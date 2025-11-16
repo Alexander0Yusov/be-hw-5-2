@@ -25,8 +25,6 @@ export class AuthEmailResendConfirmationUseCase
       await this.usersRepository.isEmailAlreadyConfirmed(body.email);
 
     if (isEmailAlreadyConfirmed) {
-      console.log(88888);
-
       throw new DomainException({
         code: DomainExceptionCode.BadRequest,
         message: 'Email has been confirmed',

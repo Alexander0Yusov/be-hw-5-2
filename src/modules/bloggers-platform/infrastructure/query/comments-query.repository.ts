@@ -11,65 +11,64 @@ import { GetCommentsQueryParams } from '../../dto/comment/get-comments-query-par
 
 @Injectable()
 export class CommentsQueryRepository {
-  constructor(
-    // @InjectModel(Comment.name)
-    private CommentModel: any,
-    // CommentModelType,
-    //@InjectModel(Like.name)
-    private LikeModel: any,
-    // LikeModelType,
-    //  @InjectModel(Blog.name) private BlogModel: BlogModelType,
-  ) {}
+  constructor() // @InjectModel(Comment.name)
+  // private CommentModel: any,
+  // CommentModelType,
+  //@InjectModel(Like.name)
+  // private LikeModel: any,
+  // LikeModelType,
+  //  @InjectModel(Blog.name) private BlogModel: BlogModelType,
+  {}
 
-  async findByIdOrNotFoundFail(
-    parentId: string,
-    authorId?: string,
-  ): Promise<CommentViewDto> {
-    const comment = await this.CommentModel.findById(parentId);
+  // async findByIdOrNotFoundFail(
+  //   parentId: string,
+  //   authorId?: string,
+  // ): Promise<CommentViewDto> {
+  //   const comment = await this.CommentModel.findById(parentId);
 
-    if (!comment) {
-      throw new NotFoundException('post not found');
-    }
+  //   if (!comment) {
+  //     throw new NotFoundException('post not found');
+  //   }
 
-    const filter: Record<string, any> = {
-      parentId: '', // new Types.ObjectId(parentId),
-      // parentModel: 'Comment',
-    };
+  //   const filter: Record<string, any> = {
+  //     parentId: '', // new Types.ObjectId(parentId),
+  //     // parentModel: 'Comment',
+  //   };
 
-    let myLike;
+  //   let myLike;
 
-    if (authorId) {
-      filter.authorId = ''; //new Types.ObjectId(authorId);
-      myLike = await this.LikeModel.findOne(filter).lean();
-    }
+  //   if (authorId) {
+  //     filter.authorId = ''; //new Types.ObjectId(authorId);
+  //     myLike = await this.LikeModel.findOne(filter).lean();
+  //   }
 
-    return CommentViewDto.mapToView(comment, myLike?.status);
-  }
+  //   return CommentViewDto.mapToView(comment, myLike?.status);
+  // }
 
-  async findManyByPostId(
-    id: string,
-    queryDto: GetCommentsQueryParams,
-  ): Promise<PaginatedViewDto<CommentViewDto[]>> {
-    const { pageNumber, pageSize, sortBy, sortDirection } = queryDto;
-    const skip = (pageNumber - 1) * pageSize;
-    const filter = {
-      postId: '', // new Types.ObjectId(id)
-    };
+  // async findManyByPostId(
+  //   id: string,
+  //   queryDto: GetCommentsQueryParams,
+  // ): Promise<PaginatedViewDto<CommentViewDto[]>> {
+  //   const { pageNumber, pageSize, sortBy, sortDirection } = queryDto;
+  //   const skip = (pageNumber - 1) * pageSize;
+  //   const filter = {
+  //     postId: '', // new Types.ObjectId(id)
+  //   };
 
-    const totalCount = await this.CommentModel.countDocuments(filter);
+  //   const totalCount = await this.CommentModel.countDocuments(filter);
 
-    const comments = await this.CommentModel.find(filter)
-      .sort({ [sortBy]: sortDirection })
-      .skip(skip)
-      .limit(pageSize);
+  //   const comments = await this.CommentModel.find(filter)
+  //     .sort({ [sortBy]: sortDirection })
+  //     .skip(skip)
+  //     .limit(pageSize);
 
-    const items = comments.map((comment) => CommentViewDto.mapToView(comment));
+  //   const items = comments.map((comment) => CommentViewDto.mapToView(comment));
 
-    return PaginatedViewDto.mapToView({
-      items,
-      totalCount,
-      page: queryDto.pageNumber,
-      size: queryDto.pageSize,
-    });
-  }
+  //   return PaginatedViewDto.mapToView({
+  //     items,
+  //     totalCount,
+  //     page: queryDto.pageNumber,
+  //     size: queryDto.pageSize,
+  //   });
+  // }
 }

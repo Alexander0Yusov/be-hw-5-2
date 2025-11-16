@@ -287,3 +287,29 @@ WHERE u.email = $1
     }
   }
 }
+
+// CREATE TABLE users (
+//   id SERIAL PRIMARY KEY,
+//   login TEXT NOT NULL UNIQUE,
+//   password_hash TEXT NOT NULL,
+//   email TEXT NOT NULL UNIQUE,
+//   deleted_at TIMESTAMPTZ,
+//   created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+//   updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+// );
+
+// CREATE TABLE email_confirmations (
+//   id SERIAL PRIMARY KEY,
+//   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+//   confirmation_code TEXT NOT NULL,
+//   expiration_date TIMESTAMPTZ NOT NULL,
+//   is_confirmed BOOLEAN DEFAULT FALSE
+// );
+
+// CREATE TABLE password_recoveries (
+//   id SERIAL PRIMARY KEY,
+//   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+//   confirmation_code TEXT NOT NULL,
+//   expiration_date TIMESTAMPTZ NOT NULL,
+//   is_confirmed BOOLEAN DEFAULT FALSE
+// );

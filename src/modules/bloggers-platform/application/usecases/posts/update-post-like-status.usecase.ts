@@ -56,6 +56,6 @@ export class UpdatepostLikeStatusUseCase
       latestLikesListView,
     );
 
-    await this.postsRepository.save(post);
+    // await this.postsRepository.save(post);
   }
 }

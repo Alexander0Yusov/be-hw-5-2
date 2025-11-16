@@ -180,3 +180,15 @@ WHERE device_id = $1`,
     );
   }
 }
+
+// CREATE TABLE public.sessions (
+//   id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+//   device_id TEXT NOT NULL,
+//   user_id INTEGER NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
+//   ip TEXT NOT NULL,
+//   device_name TEXT NOT NULL,
+//   expires_at TIMESTAMPTZ NOT NULL,
+//   last_active_date TIMESTAMPTZ NOT NULL,
+//   is_revoked BOOLEAN NOT NULL DEFAULT FALSE,
+//   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+// );

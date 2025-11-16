@@ -30,42 +30,4 @@ export class Post {
 
   createdAt: Date;
   updatedAt: Date;
-
-  // static createInstance(dto: CreatePostDomainDto):  {
-  //   const post = new this();
-
-  //   post.title = dto.title;
-  //   post.shortDescription = dto.shortDescription;
-  //   post.content = dto.content;
-  //   post.blogId = dto.blogId;
-  //   post.blogName = dto.blogName;
-  //   post.likesCount = dto.likesCount;
-  //   post.dislikesCount = dto.dislikesCount;
-  //   post.newestLikes = dto.newestLikes;
-
-  //   return post ;
-  // }
-
-  // get id() {
-  //   // @ts-ignore
-  //   return this._id.toString();
-  // }
-
-  // update(dto: PostUpdateDto, blogName: string) {
-  //   this.title = dto.title;
-  //   this.shortDescription = dto.shortDescription;
-  //   this.content = dto.content;
-  //   this.blogId = '',// new Types.ObjectId(dto.blogId);
-  //   this.blogName = blogName;
-  // }
-
-  // updateLikesCountersAndLastLikesList(
-  //   likes: number,
-  //   disLikes: number,
-  //   newestLikes: LikeForArrayViewDto[],
-  // ) {
-  //   this.likesCount = likes;
-  //   this.dislikesCount = disLikes;
-  //   this.newestLikes = newestLikes;
-  // }
 }

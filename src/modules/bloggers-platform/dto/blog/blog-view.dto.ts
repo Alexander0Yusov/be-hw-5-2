@@ -13,12 +13,12 @@ export class BlogViewDto {
   ): BlogViewDto {
     const dto = new BlogViewDto();
 
-    dto.id = blog._id.toString();
+    dto.id = blog.id.toString();
     dto.name = blog.name;
     dto.description = blog.description;
-    dto.websiteUrl = blog.websiteUrl;
-    dto.createdAt = blog.createdAt;
-    dto.isMembership = blog.isMembership;
+    dto.websiteUrl = blog.website_url;
+    dto.createdAt = blog.created_at;
+    dto.isMembership = blog.is_membership;
 
     return dto;
   }
